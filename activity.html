@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Comic sans ms, cursive;
+            background: linear-gradient(to right, rgb(255, 255, 255), #00ff6a);
+            text-align: center;
+        }
+
+        h1 {
+            color: rgb(0, 0, 0);
+            margin-top: 50px;
+            font-size: 40px;
+            text-shadow: 2px 2px 5px rgb(255, 255, 255);
+        }
+
+        .clock {
+            margin-top: 40px;
+            font-size: 60px;
+            font-weight: bold;
+            color: #ffffff;
+            background: rgb(28, 7, 150);
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px #000000;
+            transition: 0.3s;
+
+
+        }
+
+        .clock:hover {
+            transform: scale(1, 1);
+            background: rgb(255, 255, 255);
+
+        }
+
+        p {
+            color: beige;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1> My Digital Clock </h1>
+    <p>Wacth how javaScript updates time very second</p>
+
+    <div id="MyClockDisplay" class="clock"></div>
+
+    <script>
+        function showTime() {
+            var data = data.getHours();
+            var h = data.getminutes();
+            var m = data.getSeconds();
+            var session = "AM";
+
+            if (h == 0) {
+                h = h - 12;
+                
+            }
+
+              if (h > 12) {
+                h = h - 12;
+                session = "PM";      
+            }
+
+            h = (h < 10) ? "0" + h : h;
+            m = (m < 10) ? "0" + m : m;
+            s = (s < 10) ? "0" + s : s;
+
+                var time = h + ":" + m + ":" + s + " " + session;
+                document.getElementById("MyClockDisplay").innerText = time;
+                setTimeout(showTime, 10000);
+
+        }
+
+        ShowTime();
+
+
+    </script>
+</body>
+
+</html>
